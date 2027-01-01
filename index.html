@@ -371,10 +371,9 @@ dialog input::-webkit-calendar-picker-indicator{cursor:pointer;padding:.3rem;sca
 .cp.ici .ecran{animation:none}
 @media(max-width:36rem){.convoi{height:15rem}.convoi button{width:6rem;font-size:.65rem}.cadran{scale:.75;transform-origin:bottom}.convoi button:nth-of-type(1){--x:11%;--y:35%}.convoi button:nth-of-type(2){--x:32%;--y:8%}.convoi button:nth-of-type(3){--x:68%;--y:8%}.convoi button:nth-of-type(4){--x:89%;--y:35%}}
 @media(prefers-reduced-motion:reduce){.cp.ici,.cp.ici::after{animation:none}.cp.ici::after{display:none}}
-/* curseur noir et blanc : inverse sans teinte */
-#cur,#cur.big,#cur.texte{background:transparent!important;mix-blend-mode:normal;-webkit-backdrop-filter:grayscale(1) invert(1) contrast(2.2);backdrop-filter:grayscale(1) invert(1) contrast(2.2);z-index:50;font-size:0;width:16px;height:16px;margin:-8px;transition:width .2s,height .2s,margin .2s}
-#cur.big,#cur.texte{width:36px;height:36px;margin:-18px}
-#cur.geant{width:52px!important;height:52px!important;margin:-26px!important}
+/* petit point, qui grandit seulement sur les boutons et les liens */
+#cur,#cur.big{background:transparent!important;mix-blend-mode:normal;-webkit-backdrop-filter:grayscale(1) invert(1) contrast(2.2);backdrop-filter:grayscale(1) invert(1) contrast(2.2);z-index:50;font-size:0;width:14px;height:14px;margin:-7px;transition:width .25s,height .25s,margin .25s}
+#cur.big{width:44px;height:44px;margin:-22px}
 </style>
 </head>
 <body>
@@ -455,7 +454,7 @@ document.fonts.load('800 100px "Unbounded"').finally(()=>{init();draw()});
 const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L=document.getElementById('load');let n=0;const t=setInterval(()=>{L.lastChild.textContent=++n;L.querySelector('.jauge i').style.width=n+'%';if(n>=100){clearInterval(t);L.style.transform='translateY(-100%)';setTimeout(()=>L.remove(),700)}},calme?0:12);
 const C=document.getElementById('cur');
-if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{C.style.opacity=1;C.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const h=e.target.closest('a,button,.row');C.classList.toggle('big',!!h);document.documentElement.classList.add('rond')});
+if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{C.style.opacity=1;C.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const h=e.target.closest('a,button');C.classList.toggle('big',!!h);document.documentElement.classList.add('rond')});
 document.querySelectorAll('h2,.row,.frise li').forEach(r=>{r.tabIndex=0;const o=()=>r.classList.toggle('open');r.onclick=o;r.onkeydown=e=>{if(e.key==='Enter')o()}});
 const h=()=>document.getElementById('heure').textContent=new Date().toLocaleTimeString('fr-FR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'});h();setInterval(h,10000);
 const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ob.unobserve(e.target);let i=0;e.target.textContent=0;const k=setInterval(()=>{e.target.textContent=++i;if(i>=+e.target.dataset.n)clearInterval(k)},250)}));
@@ -629,11 +628,6 @@ b.forEach((x,i)=>x.onclick=()=>voir(i));document.querySelectorAll('.fleches butt
 let x0=null,y0=0;P.addEventListener('touchstart',e=>{x0=e.target.closest('canvas')?null:e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});P.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y0))voir(n+(dx<0?1:-1))});
 const K=document.querySelector('.cadran');let dx0=null;K.onpointerdown=e=>{dx0=e.clientX;K.setPointerCapture(e.pointerId)};K.onpointerup=e=>{if(dx0===null)return;const d=e.clientX-dx0;voir(n+(d<-30?-1:1));dx0=null};
 voir(0)})();
-</script>
-<script>
-// le rond grandit sur les textes et inverse leurs couleurs
-addEventListener('pointermove',e=>{const C=document.getElementById('cur');if(!C||e.pointerType==='touch')return;const n=document.getElementById('c').getBoundingClientRect(),surNom=e.clientX>n.left+192&&e.clientX<n.right-192&&e.clientY>n.top+192&&e.clientY<n.bottom-192;
-C.classList.toggle('texte',surNom||!!e.target.closest('h1,h2,h3,p,span,small,li,a,button,strong,em,time,label,b,img'));C.classList.toggle('geant',surNom||!!e.target.closest('h2,h3,.band'))});
 </script>
 </body>
 </html>
